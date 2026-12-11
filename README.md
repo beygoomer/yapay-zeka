@@ -1,2 +1,0 @@
-# yapay-zeka
-JARVİS
