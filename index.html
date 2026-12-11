@@ -18,7 +18,6 @@
             padding: 18px;
             overflow: hidden;
         }
-
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -50,7 +49,6 @@
             font-size: 1rem;
             cursor: pointer;
         }
-
         .stage {
             position: relative;
             flex: 1;
@@ -59,7 +57,6 @@
             align-items: center;
             justify-content: center;
         }
-
         .init-btn {
             padding: 18px 28px;
             border-radius: 30px;
@@ -72,7 +69,6 @@
             box-shadow: 0 0 25px rgba(0, 229, 255, 0.25);
             transition: 0.3s;
         }
-
         .standby-dot {
             display: none;
             width: 16px;
@@ -87,7 +83,6 @@
             0%, 100% { opacity: 0.2; transform: scale(0.85); }
             50% { opacity: 0.85; transform: scale(1.25); }
         }
-
         .hologram-wrapper {
             position: relative;
             width: 270px;
@@ -105,7 +100,6 @@
             transform: scale(1);
             pointer-events: auto;
         }
-
         .holo-glow {
             position: absolute;
             width: 230px;
@@ -114,7 +108,6 @@
             background: radial-gradient(circle, rgba(0, 229, 255, 0.28) 0%, rgba(0, 119, 255, 0.08) 55%, transparent 75%);
             box-shadow: 0 0 60px rgba(0, 229, 255, 0.35), inset 0 0 40px rgba(0, 229, 255, 0.3);
         }
-
         .ring-outer {
             position: absolute;
             width: 260px;
@@ -123,7 +116,6 @@
             border: 2px dashed rgba(0, 229, 255, 0.75);
             animation: spinRight 14s linear infinite;
         }
-
         .ring-mid {
             position: absolute;
             width: 215px;
@@ -135,7 +127,6 @@
             box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
             animation: spinLeft 7s linear infinite;
         }
-
         .ring-inner {
             position: absolute;
             width: 170px;
@@ -144,7 +135,6 @@
             border: 1.5px dotted #7ceeff;
             animation: spinRight 5s linear infinite;
         }
-
         .robot-core {
             position: relative;
             width: 120px;
@@ -159,7 +149,6 @@
             box-shadow: 0 0 25px #00e5ff, inset 0 0 20px #00e5ff;
             overflow: hidden;
         }
-
         .robot-visor {
             width: 68px;
             height: 16px;
@@ -179,7 +168,6 @@
             border-radius: 4px;
             box-shadow: 0 0 10px #00e5ff;
         }
-
         .wave-bars {
             display: flex;
             align-items: center;
@@ -201,7 +189,6 @@
         .bar:nth-child(3) { animation-delay: 0.2s; }
         .bar:nth-child(4) { animation-delay: 0.15s; }
         .bar:nth-child(5) { animation-delay: 0.05s; }
-
         .scanline {
             position: absolute;
             width: 100%;
@@ -210,7 +197,6 @@
             opacity: 0.6;
             animation: scan 2.5s linear infinite;
         }
-
         @keyframes spinRight { 100% { transform: rotate(360deg); } }
         @keyframes spinLeft { 100% { transform: rotate(-360deg); } }
         @keyframes soundWave {
@@ -221,7 +207,6 @@
             0% { top: 0%; }
             100% { top: 100%; }
         }
-
         .subtitle-box {
             margin-top: 18px;
             min-height: 52px;
@@ -233,7 +218,6 @@
             transition: opacity 0.5s;
             padding: 0 10px;
         }
-
         .bottom-bar {
             display: flex;
             gap: 8px;
@@ -261,7 +245,6 @@
             font-weight: bold;
             cursor: pointer;
         }
-
         .modal {
             display: none;
             position: fixed;
@@ -273,8 +256,19 @@
             justify-content: center;
             align-items: center;
             text-align: center;
+            overflow-y: auto;
         }
-        .modal input { width: 100%; max-width: 340px; margin: 15px 0; }
+        .modal input, .modal select {
+            width: 100%;
+            max-width: 340px;
+            margin: 8px 0 14px 0;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: #071426;
+            border: 1px solid #00e5ff;
+            color: #fff;
+        }
+        .modal label { font-size: 0.82rem; color: #7ceeff; margin-top: 6px; }
     </style>
 </head>
 <body>
@@ -287,7 +281,6 @@
 
     <div class="stage">
         <button class="init-btn" id="initBtn" onclick="startSentry()">SİSTEMİ BAŞLAT (1 KEZ DOKUN)</button>
-
         <div class="standby-dot" id="standbyDot" onclick="showHologram(true)" title="Hologramı Çağır"></div>
 
         <div class="hologram-wrapper" id="holoWrapper">
@@ -320,14 +313,24 @@
     </div>
 
     <div class="modal" id="settingsModal">
-        <h3>Yapay Zeka Beyni (İsteğe Bağlı)</h3>
-        <p style="font-size:0.85rem; color:#9beeff; max-width:340px;">
-            Google AI Studio'dan ücretsiz aldığın Gemini API anahtarını eklersen seninle her konuda sınırsız sohbet edebilirim Reis.
-        </p>
-        <input type="password" id="apiKeyInput" placeholder="AIzaSy... API Anahtarını yapıştır">
-        <div style="display:flex; gap:10px;">
-            <button class="send-btn" style="padding:10px 22px;" onclick="saveSettings()">KAYDET</button>
-            <button class="send-btn" style="padding:10px 22px;" onclick="closeSettings()">KAPAT</button>
+        <h3>Ses & Yapay Zeka Ayarları</h3>
+
+        <label>Cihazdaki Türkçe Ses Seçimi (Erkek Ses Tercihi)</label>
+        <select id="voiceSelect"></select>
+
+        <label>Ses Kalınlığı (Dolgun Erkek Tonu: 0.78)</label>
+        <input type="range" id="pitchRange" min="0.55" max="1.10" step="0.02" value="0.78">
+
+        <label>Gerçekçi Sinematik Ses (ElevenLabs API - İsteğe Bağlı)</label>
+        <input type="password" id="elevenKeyInput" placeholder="ElevenLabs API Anahtarı (İsteğe bağlı)">
+
+        <label>Sohbet Beyni (Gemini API - İsteğe Bağlı)</label>
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy... Gemini API Anahtarı">
+
+        <div style="display:flex; gap:10px; margin-top:10px;">
+            <button class="send-btn" style="padding:10px 16px;" onclick="testVoice()">SESİ TEST ET</button>
+            <button class="send-btn" style="padding:10px 18px;" onclick="saveSettings()">KAYDET</button>
+            <button class="send-btn" style="padding:10px 16px; border-color:#555; color:#aaa;" onclick="closeSettings()">KAPAT</button>
         </div>
     </div>
 
@@ -338,6 +341,10 @@
         let hideTimer = null;
         let notes = JSON.parse(localStorage.getItem('jarvis_notes') || '[]');
         let apiKey = localStorage.getItem('jarvis_gemini_key') || '';
+        let elevenKey = localStorage.getItem('jarvis_eleven_key') || '';
+        let savedVoiceName = localStorage.getItem('jarvis_voice_name') || '';
+        let savedPitch = parseFloat(localStorage.getItem('jarvis_pitch') || '0.78');
+        let availableVoices = [];
 
         const statusBadge = document.getElementById('statusBadge');
         const initBtn = document.getElementById('initBtn');
@@ -345,6 +352,36 @@
         const holoWrapper = document.getElementById('holoWrapper');
         const subtitleBox = document.getElementById('subtitleBox');
         const cmdInput = document.getElementById('cmdInput');
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const all = window.speechSynthesis.getVoices();
+            availableVoices = all.filter(v => v.lang.toLowerCase().includes('tr'));
+            if (availableVoices.length === 0) availableVoices = all;
+
+            const select = document.getElementById('voiceSelect');
+            select.innerHTML = '';
+            availableVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.name;
+                opt.textContent = `${v.name} (${v.lang})`;
+                if (v.name === savedVoiceName) opt.selected = true;
+                select.appendChild(opt);
+            });
+
+            if (!savedVoiceName && availableVoices.length > 0) {
+                const maleCandidate = availableVoices.find(v =>
+                    /male|erkek|tolga|ahmet|mehmet|cem|tr-tr-x-mfm|tr-tr-x-ama/i.test(v.name)
+                ) || availableVoices[availableVoices.length - 1];
+                savedVoiceName = maleCandidate.name;
+                select.value = savedVoiceName;
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
 
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         let recognition = null;
@@ -375,10 +412,7 @@
             standbyDot.style.display = 'none';
             holoWrapper.classList.add('visible');
             subtitleBox.style.opacity = '1';
-
-            if (!keepOpen && !isSpeaking) {
-                scheduleHide(5500);
-            }
+            if (!keepOpen && !isSpeaking) scheduleHide(5500);
         }
 
         function hideHologram() {
@@ -396,9 +430,7 @@
 
         function scheduleHide(ms = 4500) {
             clearTimeout(hideTimer);
-            hideTimer = setTimeout(() => {
-                hideHologram();
-            }, ms);
+            hideTimer = setTimeout(() => hideHologram(), ms);
         }
 
         function startSentry() {
@@ -412,7 +444,6 @@
 
         function processVoiceStream(rawText) {
             const lower = rawText.toLowerCase().trim();
-
             if (!isUnlocked) {
                 if (lower.includes("ihtiyacım var")) {
                     isUnlocked = true;
@@ -453,40 +484,65 @@
             handleCommand(val.toLowerCase(), val);
         }
 
-        function speak(text) {
+        async function speak(text) {
             showHologram(true);
             subtitleBox.innerText = text;
             holoWrapper.classList.add('speaking');
+            isSpeaking = true;
+            try { recognition.stop(); } catch(e) {}
+
+            if (elevenKey) {
+                try {
+                    const res = await fetch("https://api.elevenlabs.io/v1/text-to-speech/onwK4e9ZLuTAKqWW03F9", {
+                        method: "POST",
+                        headers: {
+                            "xi-api-key": elevenKey,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            text: text,
+                            model_id: "eleven_multilingual_v2",
+                            voice_settings: { stability: 0.55, similarity_boost: 0.8 }
+                        })
+                    });
+                    if (res.ok) {
+                        const blob = await res.blob();
+                        const audio = new Audio(URL.createObjectURL(blob));
+                        audio.onended = finishSpeaking;
+                        audio.onerror = finishSpeaking;
+                        audio.play();
+                        return;
+                    }
+                } catch (e) {}
+            }
 
             if ('speechSynthesis' in window) {
-                isSpeaking = true;
-                try { recognition.stop(); } catch(e) {}
                 window.speechSynthesis.cancel();
-
                 const u = new SpeechSynthesisUtterance(text);
                 u.lang = 'tr-TR';
-                u.rate = 1.04;
-                u.pitch = 0.94;
 
-                u.onend = () => {
-                    isSpeaking = false;
-                    holoWrapper.classList.remove('speaking');
-                    scheduleHide(4000);
-                    if (sentryActive) {
-                        setTimeout(() => {
-                            try { recognition.start(); } catch(e) {}
-                        }, 250);
-                    }
-                };
-                u.onerror = () => {
-                    isSpeaking = false;
-                    holoWrapper.classList.remove('speaking');
-                    scheduleHide(4000);
-                };
+                const chosen = availableVoices.find(v => v.name === savedVoiceName);
+                if (chosen) u.voice = chosen;
+
+                u.pitch = savedPitch;
+                u.rate = 0.96;
+
+                u.onend = finishSpeaking;
+                u.onerror = finishSpeaking;
                 window.speechSynthesis.speak(u);
             } else {
-                holoWrapper.classList.remove('speaking');
-                scheduleHide(4000);
+                finishSpeaking();
+            }
+        }
+
+        function finishSpeaking() {
+            isSpeaking = false;
+            holoWrapper.classList.remove('speaking');
+            scheduleHide(4000);
+            if (sentryActive) {
+                setTimeout(() => {
+                    try { recognition.start(); } catch(e) {}
+                }, 250);
             }
         }
 
@@ -559,11 +615,6 @@
                 window.location.href = "instagram://";
                 return;
             }
-            if (cmd.includes("harita") || cmd.includes("konum")) {
-                speak("Haritaları açıyorum Reis.");
-                window.location.href = "geo:0,0?q=";
-                return;
-            }
 
             if (cmd.startsWith("mesaj yaz") || cmd.startsWith("mesaj gönder")) {
                 const msgBody = rawText.replace(/^(jarvis\s*)?(mesaj yaz|mesaj gönder)[:\s]*/i, "").trim();
@@ -616,17 +667,33 @@
         }
 
         function openSettings() {
+            loadVoices();
             document.getElementById('apiKeyInput').value = apiKey;
+            document.getElementById('elevenKeyInput').value = elevenKey;
+            document.getElementById('pitchRange').value = savedPitch;
             document.getElementById('settingsModal').style.display = 'flex';
         }
         function closeSettings() {
             document.getElementById('settingsModal').style.display = 'none';
         }
+        function testVoice() {
+            savedVoiceName = document.getElementById('voiceSelect').value;
+            savedPitch = parseFloat(document.getElementById('pitchRange').value);
+            elevenKey = document.getElementById('elevenKeyInput').value.trim();
+            speak("Ses kontrolü tamamlandı Reis. Şu an tüm sistemler senin emrinde.");
+        }
         function saveSettings() {
+            savedVoiceName = document.getElementById('voiceSelect').value;
+            savedPitch = parseFloat(document.getElementById('pitchRange').value);
             apiKey = document.getElementById('apiKeyInput').value.trim();
+            elevenKey = document.getElementById('elevenKeyInput').value.trim();
+
+            localStorage.setItem('jarvis_voice_name', savedVoiceName);
+            localStorage.setItem('jarvis_pitch', savedPitch);
             localStorage.setItem('jarvis_gemini_key', apiKey);
+            localStorage.setItem('jarvis_eleven_key', elevenKey);
             closeSettings();
-            speak("Yapay zeka ayarlarını kaydettim Reis.");
+            speak("Yeni ses ve sistem ayarlarını kaydettim Reis.");
         }
     </script>
 </body>
